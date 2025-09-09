@@ -1,0 +1,34 @@
+
+  <h2>{{ ejercicio?.nombre }}</h2>
+ <div class="imagenes-flex">
+  <!-- Imagen del ejercicio -->
+  <img *ngIf="ejercicio?.imagen" [src]="ejercicio?.imagen" alt="{{ ejercicio?.nombre }}" />
+
+  <!-- Imagen del músculo con su encabezado encima -->
+  <div class="musculo-contenedor" *ngIf="ejercicio?.musculo">
+    <h6><strong>Músculos que trabajan</strong></h6>
+    <img [src]="ejercicio?.musculo" alt="{{ ejercicio?.nombre }}" />
+  </div>
+</div>
+
+
+
+  <div class="contenido">
+
+    <h6><strong>Tipo:</strong></h6>
+  <p>{{ ejercicio?.tipo }}</p> 
+  
+  <h6><strong>Información:</strong></h6>
+  <p *ngIf="ejercicio?.informacion">{{ ejercicio?.informacion }}</p> 
+  
+  <h6><strong>Posición:</strong></h6>
+  <p *ngIf="ejercicio?.posicion">{{ ejercicio?.posicion }}</p>
+  
+  <h6><strong>Ejecutación:</strong></h6>
+  <p *ngIf="ejercicio?.ejecucion">{{ ejercicio?.ejecucion }}</p>
+  
+  <h6><strong>Consejos:</strong></h6>
+  <p *ngIf="ejercicio?.consejos">{{ ejercicio?.consejos }}</p> 
+  </div>
+  
+  

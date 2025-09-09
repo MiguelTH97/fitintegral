@@ -1,0 +1,113 @@
+<nav class="navbar navbar-expand-lg navbar-dark my-navbar">
+  <div class="container-fluid">
+    <!-- Logo + Marca -->
+    <a class="navbar-brand d-flex align-items-center" href="">
+      <img src="logo.png" alt="logo" width="40" height="40" class="me-2" />
+      FitIntegral
+    </a>
+
+    <!-- Botón de colapso -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Contenido colapsable -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="">Inicio</a>
+        </li>
+
+        <!-- Dropdown Ejercicios -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="ejerciciosDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Ejercicios
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="ejerciciosDropdown">
+            <li><a class="dropdown-item" href="/tipos-ejercicios">Tipos de ejercicios</a></li>
+            <li><a class="dropdown-item" href="/ejercicios-fuerza">Fuerza</a></li>
+            <li><a class="dropdown-item" href="/anaerobicos">Anaerobicos</a></li>
+            <li><a class="dropdown-item" href="/aerobicos">Aeróbicos</a></li>
+            <li><a class="dropdown-item" href="/flexibilidad">Flexibilidad</a></li>
+     
+          </ul>
+        </li>
+
+        <!-- Dropdown Rutinas -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="rutinasDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Rutinas
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="rutinasDropdown">
+            <li><a class="dropdown-item" href="/rutinas-casa">Rutinas en casa</a></li>
+            <li><a class="dropdown-item" href="/rutinas-gimnasio">Rutinas de gimnasio</a></li>
+          </ul>
+        </li>
+
+        <!-- Dropdown Ejercicios -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="alimentacion" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Alimentacion
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="alimentacion">
+            <li><a class="dropdown-item" href="/alimentacion">Informacion alimentacion</a></li>
+            <li><a class="dropdown-item" href="/recetas">Recetas</a></li>
+     
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/perfil">Mi Perfil</a>
+        </li>
+      </ul>
+
+      <!-- Botones a la derecha -->
+      <div class="d-flex align-items-center">
+        <!-- Mostrar si NO hay usuario -->
+        <ng-container *ngIf="!user; else loggedIn">
+          <a href="/login" class="btn btn-outline-light me-2 btn1">Iniciar sesión</a>
+          <a href="/registro" class="btn btn-light btn2">Registrarse</a>
+        </ng-container>
+
+        <!-- Mostrar si hay usuario -->
+        <ng-template #loggedIn>
+          <span class="text-black me-3">Hola, {{ user?.displayName || user?.email }}</span>
+          <button class="btn btn-outline-light btn2" (click)="logout()">Cerrar sesión</button>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+<!-- Aquí es donde se cargan las vistas, como Dashboard, About, etc. -->
+<main class="main">
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="bg-light text-center text-lg-start text-muted mt-5" style="box-shadow: 0 -2px 9px -1px rgba(0, 0, 0, 0.1);">
+  <div class="container p-4">
+    <div class="row">
+      <!-- Sección: Información -->
+      <div class="col-lg-6 col-md-12 mb-4 mb-md-0">
+        <h5 class="text-uppercase text-primary">FitIntegral</h5>
+        <p class="text-dark">
+          Promoviendo la salud, el bienestar y un estilo de vida equilibrado a través del ejercicio y la buena alimentación. ¡Tu cuerpo lo agradecerá!
+        </p>
+      </div>
+
+      <!-- Sección: Redes sociales -->
+      <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+        <h5 class="text-uppercase text-primary">Síguenos</h5>
+        <a href="#" class="me-3 text-dark"><i class="fab fa-facebook fa-lg"></i></a>
+        <a href="#" class="me-3 text-dark"><i class="fab fa-instagram fa-lg"></i></a>
+        <a href="#" class="me-3 text-dark"><i class="fab fa-twitter fa-lg"></i></a>
+        <a href="#" class="text-dark"><i class="fab fa-youtube fa-lg"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center p-3 bg-primary text-white">
+    © 2025 FitIntegral. Todos los derechos reservados.
+  </div>
+</footer>

@@ -1,0 +1,21 @@
+.color{
+     color: var(--color-amarillo);
+}
+
+.btn-primary {
+  width: calc(100% - 40px);
+  margin: 16px 20px 20px 20px;
+  padding: 12px 0;
+  font-size: 1rem;
+  border-radius: 6px;
+  background-color: var(--color-amarillo);
+  border-color: var(--color-amarillo);
+  color: #fff;
+  transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #e0a800;
+  border-color: #e0a800;
+  color: #fff;
+}

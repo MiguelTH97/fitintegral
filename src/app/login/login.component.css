@@ -1,0 +1,65 @@
+html,
+body {
+  height: 100%;
+  background-color: #f8f9fa; /* fondo suave */
+}
+
+.btngoogle {
+  display: flex;
+  flex-direction: column; /* para apilar el texto y la imagen en columna */
+  align-items: center;    /* centra horizontalmente */
+  justify-content: center; /* centra verticalmente si el contenedor tiene altura */
+  gap: 10px;              /* espacio entre el texto y la imagen */
+  margin-top: 20px;       /* opcional: para separar del contenido de arriba */
+}
+
+.form-container {
+  max-width: 400px;
+  padding: 2rem;
+  margin: auto;
+  background-color: #fff;
+  border-radius: 0.75rem;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+}
+
+.form-floating > .form-control:focus {
+  z-index: 2;
+  border-color: #86b7fe;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+img {
+  object-fit: contain;
+}
+
+button {
+  font-weight: 500;
+}
+
+.text-danger {
+  font-size: 0.875rem;
+}
+
+
+/* Cambiar color del botón */
+.btn {
+  background-color: var(--color-amarillo);  /* naranja/amarillo */
+  border-color: var(--color-amarillo);
+}
+
+.btn:hover, .btn:focus {
+  background-color: var(--color-amarillo); /* más oscuro al hover */
+  border-color: var(--color-amarillo);
+}
+
+/* Cambiar estilo del enlace con clase "link" */
+a.link {
+  color: var(--color-amarillo);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+a.link:hover, a.link:focus {
+  text-decoration: underline;
+  color: var(--color-amarillo);  /* amarillo más claro al hover */
+}

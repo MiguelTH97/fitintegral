@@ -1,0 +1,45 @@
+<div class="info-flexibilidad">
+<h3 class="mb-3">¿Que son los ejercicios de flexibilidad?</h3>
+<p>Los ejercicios de flexibilidad, también conocidos como estiramientos, son ejercicios que se enfocan en estirar los músculos y las articulaciones para mejorar el rango de movimiento y la elasticidad muscular. Ayudan a prevenir lesiones, mejoran el rendimiento deportivo y facilitan las actividades diarias.</p>
+
+<h3>Características:</h3>
+<p><strong>Aumento de la amplitud de movimiento:</strong> Los ejercicios de flexibilidad, al estirar los músculos y tendones, permiten que las articulaciones se muevan con mayor libertad y amplitud.</p>
+<p><strong>Mejora de la elasticidad muscular:</strong> La práctica regular de estiramientos ayuda a mantener o aumentar la elasticidad de los músculos, lo que facilita el movimiento y reduce el riesgo de lesiones.</p>
+<p><strong>Prevención de lesiones:</strong> La flexibilidad es crucial para prevenir lesiones, especialmente en deportes que requieren movimientos amplios o rápidos.</p>
+<p><strong>Mejora del rendimiento deportivo:</strong> Al aumentar la amplitud de movimiento y la elasticidad, la flexibilidad puede mejorar el rendimiento en actividades deportivas, permitiendo movimientos más eficientes y fluidos.</p>
+<p><strong>Facilitación de las actividades diarias:</strong> La flexibilidad mejora la movilidad y la capacidad de realizar tareas cotidianas con mayor facilidad y comodidad.</p>
+
+<h3 class="mb-3">Tipos</h3>
+<p><strong>Estáticos:</strong> Se mantienen los estiramientos sin movimiento durante un tiempo determinado.</p>
+<p><Strong>Dinámicos:</Strong> Se estira el músculo a través de movimientos controlados, como calentamientos antes de la actividad física.</p>
+</div>
+
+
+
+<div class="contenedor">
+  <div *ngFor="let ejercicio of flexibilidad" class="card">
+  <img [src]="ejercicio.imagen" alt="{{ejercicio.nombre}}" class="card-img" />
+  <div class="card-body">
+     <h5 class="card-title">{{ ejercicio.nombre }}</h5>
+        <p class="card-text"><strong>Tipo:</strong> {{ ejercicio.tipo }}</p>
+  </div>
+
+  <button class="btn btn-primary mt-2" [routerLink]="['/flexibilidad/detalle', ejercicio.id]">
+        Ver detalles completos
+        </button>
+</div>
+
+
+
+</div>
+
+<section>
+      <h3>Beneficios</h3>
+      <ul>
+        <li><i class="fas fa-dumbbell icono-consejo"></i>Prevención de lesiones.</li>
+        <li><i class="fas fa-dumbbell icono-consejo"></i>Mejor rendimiento deportivo.</li>
+        <li><i class="fas fa-dumbbell icono-consejo"></i>Mejora de la postura.</li>
+        <li><i class="fas fa-dumbbell icono-consejo"></i>Reducción de molestias articulares.</li>
+        <li><i class="fas fa-dumbbell icono-consejo"></i>Mejora de la circulación.</li>
+      </ul>
+    </section>

@@ -1,0 +1,85 @@
+<div class="container mt-5 p-4 bg-white rounded shadow-sm" style="max-width: 600px;">
+  <h2 class="text-center mb-4">Perfil del Usuario</h2>
+
+  <div *ngIf="loading" class="text-center text-muted">Cargando perfil...</div>
+
+  <ng-container *ngIf="!loading && user">
+    <div *ngIf="!editando; else editarFormulario">
+      <!-- Datos personales -->
+      <div class="row mb-3" *ngFor="let campo of [
+        { label: 'Nombre', value: perfil.nombre },
+        { label: 'Apellido', value: perfil.apellido },
+        { label: 'Email', value: perfil.email || user.email },
+        { label: 'Edad', value: perfil.edad },
+        { label: 'Altura', value: perfil.altura + ' cm' },
+        { label: 'Peso', value: perfil.peso + ' kg' },
+        { label: 'Calorías diarias', value: (perfil.calorias || calcularCalorias()) + ' kcal' }
+      ]">
+        <label class="col-4 fw-semibold">{{ campo.label }}:</label>
+        <div class="col-8 text-break">{{ campo.value || '-' }}</div>
+      </div>
+
+      <div class="text-center mt-4">
+        <button class="btn btn-primary px-4" (click)="activarEdicion()">Editar perfil</button>
+      </div>
+    </div>
+
+    <!-- Formulario de edición -->
+    <ng-template #editarFormulario>
+      <form (ngSubmit)="guardarPerfil()">
+        <div class="mb-3">
+          <label for="nombre" class="form-label fw-semibold">Nombre</label>
+          <input id="nombre" name="nombre" type="text" class="form-control" [(ngModel)]="perfil.nombre" required />
+        </div>
+
+        <div class="mb-3">
+          <label for="apellido" class="form-label fw-semibold">Apellido</label>
+          <input id="apellido" name="apellido" type="text" class="form-control" [(ngModel)]="perfil.apellido" required />
+        </div>
+
+        <div class="mb-3">
+          <label for="edad" class="form-label fw-semibold">Edad</label>
+          <input id="edad" name="edad" type="number" min="1" class="form-control" [(ngModel)]="perfil.edad" />
+        </div>
+
+        <div class="mb-3">
+          <label for="altura" class="form-label fw-semibold">Altura (cm)</label>
+          <input id="altura" name="altura" type="number" min="30" class="form-control" [(ngModel)]="perfil.altura" />
+        </div>
+
+        <div class="mb-3">
+          <label for="peso" class="form-label fw-semibold">Peso (kg)</label>
+          <input id="peso" name="peso" type="number" min="1" class="form-control" [(ngModel)]="perfil.peso" />
+        </div>
+
+        <div class="mb-3">
+          <label for="sexo" class="form-label fw-semibold">Sexo</label>
+          <select id="sexo" name="sexo" class="form-select" [(ngModel)]="perfil.sexo">
+            <option value="masculino">Masculino</option>
+            <option value="femenino">Femenino</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="actividad" class="form-label fw-semibold">Nivel de Actividad</label>
+          <select id="actividad" name="actividad" class="form-select" [(ngModel)]="perfil.actividad">
+            <option value="sedentario">Sedentario</option>
+            <option value="ligero">Ligera actividad</option>
+            <option value="moderado">Moderado</option>
+            <option value="activo">Activo</option>
+            <option value="muy_activo">Muy activo</option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="col-4 fw-semibold">Calorías:</label>
+          <div class="col-8">{{ perfil.calorias || calcularCalorias() || '-' }} kcal</div>
+        </div>
+
+        <div class="text-center mt-4">
+          <button type="submit" class="btn btn-primary px-4">Guardar cambios</button>
+        </div>
+      </form>
+    </ng-template>
+  </ng-container>
+</div>

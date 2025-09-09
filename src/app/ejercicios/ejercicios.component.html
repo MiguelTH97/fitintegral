@@ -1,0 +1,44 @@
+<!-- index.html o componente Angular (template) -->
+<div class="info-ejercicios">
+  <h3 class="mb-3">¿Qué son los ejercicios de fuerza?</h3>
+  <p>El entrenamiento de fuerza es una rutina deportiva que está orientada a tonificar y fortalecer los músculos del cuerpo mediante la realización de ejercicios con peso, con el objetivo de mejorar su rendimiento y conseguir un mayor nivel de fuerza.</p>
+  <p>Los músculos de cualquier persona que lleve una vida “normal” están sometidos a un gran desgaste. Gracias a ellos, nos mantenemos en pie, nos desplazamos y nos podemos enfrentar a las tareas diarias como ir a la compra. Y eso por no mencionar a la personas cuyo trabajo diario implica esfuerzo físico. De ahí la importancia de mantenerlos fuertes y sanos, y ese es el objetivo del entrenamiento de fuerza.</p>
+  <h3 class="mb-3">Características del entrenamiento de fuerza.</h3>
+  <p>Un entrenamiento de fuerza se organiza por grupos musculares y se estructura en una serie de ejercicios que consisten en realizar repeticiones con un determinado peso. Entre cada ejercicio es recomendable dejar un breve tiempo de descanso y recuperación muscular.</p>
+  <p>Como decíamos, los ejercicios consisten en realizar repeticiones con un determinado peso. El número de repeticiones varía en función del grupo muscular que se esté trabajando, del peso con el que se realice, de los objetivos… Podemos encontrarnos con series de 5 repeticiones o series de 25 repeticiones, pero normalmente no serán muchas al realizarse con un peso que supone un esfuerzo relativamente importante.</p>
+  <p>En definitiva, es un entrenamiento intenso, duro en función del peso, de ahí no se puede mantener de manera prolongada, sino que cada ejercicio tiene un número de repeticiones no muy alto para que no se inviertan más de 45 o 60 segundos.</p>
+  <p>Obviamente, el tipo de ejercicio, el número de repeticiones y el peso dependerá del objetivo de cada persona, además de la condición física o la existencia de lesiones.</p>
+</div>
+
+<div class="container mt-4">
+  <h3 class="mb-3 text-center">Selecciona un grupo muscular</h3>
+
+  <select class="form-select mb-4 selector" [(ngModel)]="grupoSeleccionado" (change)="onGrupoChange()">
+    <option *ngFor="let grupo of grupos" [value]="grupo">{{ grupo }}</option>
+  </select>
+</div>
+
+<div class="contenedor">
+  <div *ngFor="let ejercicio of ejercicios" class="card">
+    <img [src]="ejercicio.imagen" alt="{{ ejercicio.nombre }}" class="card-img" />
+    <div class="card-body">
+      <h5 class="card-title">{{ ejercicio.nombre }}</h5>
+      <p class="card-text"><strong>Tipo:</strong> {{ ejercicio.tipo }}</p>
+    </div>
+    <button class="btn btn-primary mt-2" [routerLink]="['/detalles-fuerza', ejercicio.id]">
+      Ver detalles completos
+    </button>
+  </div>
+</div>
+
+<section>
+  <h3>Beneficios</h3>
+  <ul>
+    <li><i class="fas fa-dumbbell icono-consejo"></i>Ayuda a quemar grasa corporal.</li>
+    <li><i class="fas fa-dumbbell icono-consejo"></i>Mejora la sensibilidad a la insulina.</li>
+    <li><i class="fas fa-dumbbell icono-consejo"></i>Controla la tensión arterial.</li>
+    <li><i class="fas fa-dumbbell icono-consejo"></i>Previene la pérdida de hueso.</li>
+    <li><i class="fas fa-dumbbell icono-consejo"></i>Permite que nuestro cuerpo sea más fuerte y flexible.</li>
+    <li><i class="fas fa-dumbbell icono-consejo"></i>Mejora las capacidades cognitivas.</li>
+  </ul>
+</section>

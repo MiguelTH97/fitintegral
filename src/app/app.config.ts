@@ -1,0 +1,21 @@
+// src/app/app.config.ts
+import { provideRouter } from '@angular/router';
+import { routes } from './app.routes';
+import { provideHttpClient, withFetch } from '@angular/common/http';
+
+import { provideFirebaseApp, initializeApp } from '@angular/fire/app';
+import { provideFirestore, getFirestore } from '@angular/fire/firestore';
+
+import { provideAuth, getAuth } from '@angular/fire/auth';  // <--- Importa provideAuth y getAuth
+
+import { firebaseConfig } from './firebase.config';
+
+export const appConfig = {
+  providers: [
+    provideRouter(routes),
+    provideHttpClient(withFetch()),
+    provideFirebaseApp(() => initializeApp(firebaseConfig)),
+    provideFirestore(() => getFirestore()),
+    provideAuth(() => getAuth())  // <--- Agrega el provider Auth aquí
+  ]
+};

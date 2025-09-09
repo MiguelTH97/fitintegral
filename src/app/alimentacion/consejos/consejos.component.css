@@ -1,0 +1,43 @@
+.contenedor{
+    margin: 0 auto;
+    width: 70%;
+}
+
+h3{
+    text-align: center;
+    margin-top: 10px;
+}
+
+
+  
+ .lista-imagen {
+  display: flex;
+  flex-wrap: wrap; /* permite que los hijos se acomoden en varias líneas si no caben */
+  gap: 1rem; /* espacio entre elementos */
+  margin: 1rem 0;
+}
+
+.imagen-desayuno img {
+  max-width: 300px;   /* límite máximo */
+  height: auto;
+  border-radius: 10px;
+  margin-left: 50px;     /* quitamos margen fijo */
+}
+
+/* Diseño responsivo para pantallas pequeñas */
+@media (max-width: 768px) {
+  .imagen-desayuno img {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .lista-imagen {
+    flex-direction: column; /* apila verticalmente en móviles */
+    align-items: center;
+  }
+
+}
+
+.listaf{
+    width: 400px;
+}

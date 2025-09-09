@@ -1,0 +1,6 @@
+<h2>quloque es</h2>
+<ul>
+  <li *ngFor="let usuario of usuarios$ | async">
+    {{ usuario.nombre }} - {{ usuario.edad }} años
+  </li>
+</ul>

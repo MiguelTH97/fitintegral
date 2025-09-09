@@ -1,0 +1,147 @@
+.info-aerobico{
+  padding: 1rem;
+  margin: 0 auto;
+  width: 90%;
+}
+
+.contenedor {
+  display: grid;
+  gap: 24px;
+  padding: 24px;
+  max-width: 100%;
+  margin: 0 auto;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 992px) {
+  .contenedor {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .contenedor {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Imagen de la tarjeta */
+.card-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-bottom: 1px solid #eee;
+}
+
+/* Contenido dentro de la tarjeta */
+.card-body {
+  padding: 16px 20px;
+  flex-grow: 1;
+}
+
+.card-body h3 {
+  margin: 0 0 12px 0;
+  font-size: 1.4rem;
+  color: #222;
+}
+
+.card-body p {
+  margin: 0;
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* Botón */
+.btn-primary {
+  width: calc(100% - 40px);
+  margin: 16px 20px 20px 20px;
+  padding: 12px 0;
+  font-size: 1rem;
+  border-radius: 6px;
+  background-color: var(--color-amarillo);
+  border-color: var(--color-amarillo);
+  color: #fff;
+  transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #e0a800;
+  border-color: #e0a800;
+  color: #fff;
+}
+
+/* Título */
+.titulo {
+  width: 80%;
+  text-align: center;
+  margin: 10px auto;
+  font-size: 1.1 rem;
+}
+
+@media (max-width: 600px) {
+  .titulo {
+    font-size: 1.1rem;
+    width: 95%;
+  }
+}
+
+
+
+
+section {
+  text-align: center;
+}
+
+section ul {
+  list-style: none;       /* Quita los puntos */
+  padding: 0;             /* Quita el padding izquierdo */
+  display: inline-block;  /* Permite centrar horizontalmente */
+  text-align: left;       /* Alinea el texto dentro del bloque */
+}
+
+section li {
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+}
+
+
+
+.icono-consejo {
+  margin-right: 8px;
+  color: var(--color-amarillo);
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.icono-consejo:hover {
+  color: var(--color-amarillo);
+  transform: scale(1.2);
+}
+
+p {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+  /* o más compacto: margin: 0.1rem 0; */
+}
+
+h3{
+  color: var(--color-amarillo);
+}

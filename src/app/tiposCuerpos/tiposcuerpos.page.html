@@ -1,0 +1,97 @@
+<div class="tabs">
+  <button class="tab-button" [class.active]="tabSeleccionado === 'ectomorfo'" (click)="seleccionarTab('ectomorfo')">Ectomorfo</button>
+  <button class="tab-button" [class.active]="tabSeleccionado === 'mesomorfo'" (click)="seleccionarTab('mesomorfo')">Mesomorfo</button>
+  <button class="tab-button" [class.active]="tabSeleccionado === 'endomorfo'" (click)="seleccionarTab('endomorfo')">Endomorfo</button>
+</div>
+
+<!-- ECTOMORFO -->
+<div class="tab-content" *ngIf="tabSeleccionado === 'ectomorfo'">
+  <h2>Cuerpo Ectomorfo</h2>
+  <img src="https://edpmadrid.com/wp-content/uploads/2021/11/somatotipo.jpg" alt="Ectomorfo" />
+  <p>Los ectomorfos son personas naturalmente delgadas, con extremidades largas, hombros estrechos y metabolismo acelerado.</p>
+  <h3>Fortalezas:</h3>
+  <ul>
+    <li>Fácil para mantenerse delgado</li>
+    <li>Alta energía y resistencia</li>
+    <li>Bajo nivel de grasa corporal</li>
+  </ul>
+  <h3>Debilidades:</h3>
+  <ul>
+    <li>Dificultad para ganar músculo</li>
+    <li>Fácil déficit calórico</li>
+    <li>Menor fuerza relativa</li>
+  </ul>
+  <h3>Consejos de Entrenamiento:</h3>
+  <ul>
+    <li>Rutinas de fuerza con pesos moderados-altos</li>
+    <li>Evitar cardio excesivo</li>
+    <li>Ejercicios compuestos: sentadillas, press, peso muerto</li>
+  </ul>
+  <h3>Alimentación Recomendada:</h3>
+  <ul>
+    <li>Alta en calorías y comidas frecuentes</li>
+    <li>Carbohidratos complejos y grasas saludables</li>
+    <li>Suplementos como creatina y proteína en polvo</li>
+  </ul>
+</div>
+
+<!-- MESOMORFO -->
+<div class="tab-content" *ngIf="tabSeleccionado === 'mesomorfo'">
+  <h2>Cuerpo Mesomorfo</h2>
+  <img src="https://edpmadrid.com/wp-content/uploads/2021/11/somatotipo.jpg" alt="Mesomorfo" />
+  <p>Los mesomorfos tienen una contextura atlética natural. Desarrollan músculo fácilmente, tienen buena postura y un metabolismo equilibrado.</p>
+  <h3>Fortalezas:</h3>
+  <ul>
+    <li>Ganan músculo con facilidad</li>
+    <li>Físico proporcionado y fuerte</li>
+    <li>Buena respuesta al entrenamiento</li>
+  </ul>
+  <h3>Debilidades:</h3>
+  <ul>
+    <li>Pueden ganar grasa si descuidan la dieta</li>
+    <li>Exceso de confianza y relajación en hábitos</li>
+  </ul>
+  <h3>Consejos de Entrenamiento:</h3>
+  <ul>
+    <li>Combinar fuerza y cardio</li>
+    <li>Variedad de estímulos: pesas, HIIT, funcional</li>
+    <li>Entrenar 4–5 veces por semana</li>
+  </ul>
+  <h3>Alimentación Recomendada:</h3>
+  <ul>
+    <li>Balance de macronutrientes: 40% carbos, 30% proteínas, 30% grasas</li>
+    <li>Evitar ultraprocesados y comidas altas en azúcar</li>
+    <li>Monitorear peso y grasa corporal regularmente</li>
+  </ul>
+</div>
+
+<!-- ENDOMORFO -->
+<div class="tab-content" *ngIf="tabSeleccionado === 'endomorfo'">
+  <h2>Cuerpo Endomorfo</h2>
+  <img src="https://edpmadrid.com/wp-content/uploads/2021/11/somatotipo.jpg" alt="Endomorfo" />
+  <p>Los endomorfos tienen una estructura más ancha y tendencia a acumular grasa. Pueden desarrollar fuerza fácilmente pero deben controlar su alimentación y mantenerse activos.</p>
+  <h3>Fortalezas:</h3>
+  <ul>
+    <li>Ganan músculo y fuerza rápidamente</li>
+    <li>Resistencia física</li>
+    <li>Aptos para deportes de potencia</li>
+  </ul>
+  <h3>Debilidades:</h3>
+  <ul>
+    <li>Dificultad para perder grasa</li>
+    <li>Riesgo de enfermedades metabólicas</li>
+    <li>Tendencia al sedentarismo</li>
+  </ul>
+  <h3>Consejos de Entrenamiento:</h3>
+  <ul>
+    <li>Cardio regular (caminar, correr, HIIT)</li>
+    <li>Fuerza 2–3 veces por semana</li>
+    <li>Constancia a largo plazo</li>
+  </ul>
+  <h3>Alimentación Recomendada:</h3>
+  <ul>
+    <li>Alta en vegetales y proteínas</li>
+    <li>Reducir azúcares simples y harinas refinadas</li>
+    <li>Comer porciones controladas y frecuentes</li>
+  </ul>
+</div>

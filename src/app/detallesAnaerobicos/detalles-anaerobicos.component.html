@@ -1,0 +1,17 @@
+<div *ngIf="ejercicio" class="container mt-4">
+  <h2>{{ ejercicio.nombre }}</h2>
+  <img [src]="ejercicio.imagen" class="img-fluid mb-3 d-block mx-auto" width="500" height="300"alt="{{ ejercicio.nombre }}" />
+  <p><strong>Tipo:</strong> {{ ejercicio.tipo }}</p>
+  <p><strong>Información:</strong> {{ ejercicio.informacion }}</p>
+ 
+
+  <div *ngIf="ejercicio.musculo">
+    <p><strong>grupos musculares principales:</strong> {{ ejercicio.musculo }}</p>
+  </div>
+  <div *ngIf="ejercicio.ejecucion">
+    <p><strong>Ejecución:</strong> {{ ejercicio.ejecucion }}</p>
+  </div>
+  <div *ngIf="ejercicio.consejos">
+    <p><strong>Consejos:</strong> {{ ejercicio.consejos }}</p>
+  </div>
+</div>

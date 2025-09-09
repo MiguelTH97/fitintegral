@@ -1,0 +1,26 @@
+.calorias-section {
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 90%;
+  margin: auto;
+}
+
+.calorias-section .titulo {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #ffad12;
+  margin-bottom: 1.5rem;
+}
+
+.calorias-section ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.calorias-section li {
+  background-color: #ffffff;
+  margin-bottom: 0.5rem;
+  border-left: 5px solid var(--color-amarillo);
+  padding: 1rem;
+  border-radius: 6px;
+}

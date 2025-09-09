@@ -1,0 +1,49 @@
+<div class="info-anaerobico">
+<h3 class="mb-3">¿Que son los ejercicios anaeróbico?</h3>
+<p>El concepto anaeróbico significa en ausencia de oxígeno, dado que “an” es una partícula privativa, por lo que ejercicio anaeróbico es aquél que se realiza en condiciones de ausencia o de escasez de oxígeno.</p>
+<p>Expresado de esta manera, este concepto es difícil de entender, pero sí que se comprende que una persona privada de oxígeno o con una escasa disponibilidad de este gas es imposible que pueda realizar actividades de larga duración.</p>
+<p>Por lo tanto, el ejercicio anaeróbico necesariamente está circunscrito a esfuerzos de corta o muy corta duración. Por contrapartida, los ejercicios que se realizan en esta situación pueden ser de alta o de altísima intensidad.</p>
+<p>El ejercicio físico, que se realiza mediante la contracción muscular, necesita combustibles que son proporcionados por los elementos energéticos de los que dispone el organismo.</p>
+<h3>Características de los ejercicios anaeróbicos:</h3>
+<p><strong>Intensidad:</strong> Son de alta intensidad, demandando un gran esfuerzo en poco tiempo.</p>
+<p><strong>Duración:</strong> Son de corta duración, generalmente con series cortas y descansos.</p>
+<p><strong>Fuentes de energía:</strong> Utilizan glucosa y otros combustibles inmediatos para generar energía sin oxígeno.</p>
+<p><strong>Beneficios:</strong> Aumentan la fuerza muscular, la potencia, la velocidad y la resistencia anaeróbica. </p>
+
+
+</div>
+
+
+
+<div class="contenedor">
+  <div *ngFor="let ejercicio of anaerobicos" class="card">
+  <img [src]="ejercicio.imagen" alt="{{ejercicio.nombre}}" class="card-img" />
+  <div class="card-body">
+     <h5 class="card-title">{{ ejercicio.nombre }}</h5>
+        <p class="card-text"><strong>Tipo:</strong> {{ ejercicio.tipo }}</p>
+  </div>
+
+  <button class="btn btn-primary mt-2" [routerLink]="['/anaerobicos/detalle', ejercicio.id]">
+        Ver detalles completos
+        </button>
+</div>
+
+
+
+</div>
+
+<section>
+      <h3>Beneficios</h3>
+      <ul>
+        <li><i class="fas fa-dumbbell icono-consejo"></i>Incremento de la masa muscular.</li>
+        <li><i class="fas fa-dumbbell icono-consejo"></i>Mejora de la fuerza y potencia.</li>
+        <li><i class="fas fa-dumbbell icono-consejo"></i>Quema de grasa a largo plazo.</li>
+        <li><i class="fas fa-dumbbell icono-consejo"></i>Fortalecimiento de los huesos.</li>
+        <li><i class="fas fa-dumbbell icono-consejo"></i>Aumento de la resistencia muscular.</li>
+        <li><i class="fas fa-dumbbell icono-consejo"></i>Mejora de la postura y estabilidad.</li>
+        <li><i class="fas fa-dumbbell icono-consejo"></i>Reducción del riesgo de lesiones.</li>
+        <li><i class="fas fa-dumbbell icono-consejo"></i>Mejora del rendimiento deportivo.</li>
+        <li><i class="fas fa-dumbbell icono-consejo"></i>Regulación hormonal positiva.</li>
+        <li><i class="fas fa-dumbbell icono-consejo"></i>Aumento de la confianza y salud mental.</li>
+      </ul>
+    </section>

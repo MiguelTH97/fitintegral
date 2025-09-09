@@ -1,0 +1,43 @@
+.botones {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+
+.botones-container {
+  display: flex;
+  justify-content: center; /* centra horizontalmente */
+  gap: 12px; /* espacio entre botones */
+  margin-bottom: 1rem; /* espacio debajo si quieres */
+}
+
+button {
+  background-color: #ffc107;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 6px;
+  color: black;
+  transition: background-color 0.3s ease;
+  min-width: 120px;
+  text-align: center; 
+}
+
+button.selected {
+  background-color: white;
+  color: #ffc107;
+  border: 1px solid #ffc107;
+}
+
+
+.receta {
+  background: #fff3cd;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+ h5{
+  color: #ffc107
+ }

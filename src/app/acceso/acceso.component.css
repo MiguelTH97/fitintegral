@@ -1,0 +1,48 @@
+.centered-wrapper {
+  min-height: calc(100vh - 150px); /* Ajusta según tu navbar/footer */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.logo-img {
+  max-width: 150px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+h3{
+    color: var(--color-amarillo);
+}
+
+.btn2 {
+  color: var(--color-blanco);
+  background-color: var(--color-amarillo);
+  
+}
+
+.btn2:hover {
+  color: #f4f4f4;
+  border-color: var(--color-amarilloos);
+}
+
+@media (max-width: 576px) {
+  .logo-img {
+    max-width: 120px;
+  }
+
+  .centered-wrapper h2 {
+    font-size: 1.5rem;
+  }
+
+  .centered-wrapper h4 {
+    font-size: 1.1rem;
+  }
+
+  .centered-wrapper p {
+    font-size: 0.95rem;
+  }
+}

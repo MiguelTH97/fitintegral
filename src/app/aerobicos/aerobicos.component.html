@@ -1,0 +1,50 @@
+<div class="info-aerobico">
+<h3 class="mb-3">¿Que son los ejercicios aeróbicos?</h3>
+<p>El ejercicio aeróbico es una actividad física que involucra grandes grupos musculares. Este tipo de ejercicio suele ser rítmico y repetitivo. Puedes ajustar la intensidad de tu entrenamiento, es decir, el esfuerzo que realiza tu cuerpo durante este tipo de ejercicio.</p>
+<p>Los ejercicios aeróbicos aumentan la frecuencia cardíaca y la cantidad de oxígeno que el cuerpo utiliza. El término aeróbico significa "con oxígeno". Al practicar ejercicio aeróbico, la respiración controla la cantidad de oxígeno que llega a los músculos para ayudarte a quemar energía y moverte.</p>
+<h3>Características de los ejercicios aeróbicos:</h3>
+<p><strong>Utilizan oxígeno:</strong> El cuerpo utiliza oxígeno para generar energía durante estos ejercicios, permitiendo actividades de larga duración. </p>
+<p><strong>Aumentan la frecuencia cardíaca:</strong> El corazón late más rápido para bombear sangre oxigenada a los músculos.</p>
+<p><strong>Aceleran la respiración:</strong> La necesidad de oxígeno aumenta, lo que lleva a respirar más rápido y profundamente.</p>
+<p><strong>Repetitivos y rítmicos:</strong> Implican movimientos repetitivos de los grandes grupos musculares.</p>
+<p><strong>Baja a moderada intensidad:</strong> Se suelen practicar a un ritmo constante y con una intensidad no excesiva.</p>
+<p><strong>Larga duración:</strong> Persisten durante un período prolongado de tiempo.</p>
+<p><strong>Mejoran la capacidad cardiopulmonar:</strong> Fortalecen el corazón y los pulmones.</p>
+<p><strong>Queman grasas:</strong> Son efectivos para quemar calorías y grasas. 
+</p>
+</div>
+
+
+
+<div class="contenedor">
+  <div *ngFor="let ejercicio of aerobicos" class="card">
+  <img [src]="ejercicio.imagen" alt="{{ejercicio.nombre}}" class="card-img" />
+  <div class="card-body">
+     <h5 class="card-title">{{ ejercicio.nombre }}</h5>
+        <p class="card-text"><strong>Tipo:</strong> {{ ejercicio.tipo }}</p>
+  </div>
+
+  <button class="btn btn-primary mt-2" [routerLink]="['/aerobicos/detalle', ejercicio.id]">
+        Ver detalles completos
+        </button>
+</div>
+
+
+
+</div>
+
+<section>
+      <h3>Beneficios</h3>
+      <ul>
+        <li><i class="fas fa-dumbbell icono-consejo"></i>Reduce la grasa subcutánea localizada entre los músculos.</li>
+        <li><i class="fas fa-dumbbell icono-consejo"></i>Disminuye la presión sanguínea.</li>
+        <li><i class="fas fa-dumbbell icono-consejo"></i>Mejora la capacidad intelectual y la de concentración.</li>
+        <li><i class="fas fa-dumbbell icono-consejo"></i>Favorece la generación de neuronas (neurogénesis).</li>
+        <li><i class="fas fa-dumbbell icono-consejo"></i>Baja los niveles de colesterol.</li>
+        <li><i class="fas fa-dumbbell icono-consejo"></i>Reduce el riesgo cardiaco.</li>
+        <li><i class="fas fa-dumbbell icono-consejo"></i>Mejora la capacidad cardiopulmonar.</li>
+        <li><i class="fas fa-dumbbell icono-consejo"></i>Ayuda a los huesos a absorber el calcio.</li>
+        <li><i class="fas fa-dumbbell icono-consejo"></i>Reafirma los tejidos.</li>
+        <li><i class="fas fa-dumbbell icono-consejo"></i>Disminuye los niveles de adrenalina y, por tanto, ayuda a combatir el estrés.</li>
+      </ul>
+    </section>

@@ -1,0 +1,141 @@
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+  <form
+    (ngSubmit)="onLogin()"
+    #loginForm="ngForm"
+    class="w-100 bg-white p-4 shadow rounded"
+    style="max-width: 400px"
+    novalidate
+  >
+    <!-- Imagen superior -->
+    <div class="text-center mb-3">
+      <img src="logo-sinf.png" alt="Logo" width="72" height="72" />
+    </div>
+
+    <h2 class="text-center mb-1">Bienvenid&#64; a FitIntegral</h2>
+    <p class="text-center">Por favor introduce tus credenciales de acceso.</p>
+
+    <div class="mb-3 form-floating">
+      <input
+        type="email"
+        id="email"
+        name="email"
+        [(ngModel)]="email"
+        class="form-control"
+        placeholder="name@example.com"
+        required
+        #emailInput="ngModel"
+      />
+      <label for="email">Correo electrónico</label>
+      <div class="text-danger small" *ngIf="emailInput.invalid && emailInput.touched">
+        El correo es obligatorio.
+      </div>
+    </div>
+
+    <div class="mb-3 form-floating">
+      <input
+        type="password"
+        id="password"
+        name="password"
+        [(ngModel)]="password"
+        class="form-control"
+        placeholder="Contraseña"
+        required
+        #passwordInput="ngModel"
+      />
+      <label for="password">Contraseña</label>
+      <div class="text-danger small" *ngIf="passwordInput.invalid && passwordInput.touched">
+        La contraseña es obligatoria.
+      </div>
+    </div>
+
+    <div class="form-check mb-3">
+      <input
+        class="form-check-input"
+        type="checkbox"
+        id="rememberMe"
+        name="rememberMe"
+        [(ngModel)]="rememberMe"
+      />
+      <label class="form-check-label" for="rememberMe">Recordarme</label>
+    </div>
+
+    <!-- Enlace para abrir modal de recuperación -->
+    <div class="mb-3 text-center">
+      <a href="#" (click)="mostrarRecuperarContrasena($event)">¿Olvidaste tu contraseña?</a>
+    </div>
+
+    <button class="btn btn-primary w-100" type="submit" [disabled]="loginForm.invalid">
+      Iniciar Sesión
+    </button>
+
+    <div class="btngoogle mt-4 text-center">
+      <h5>O continúa de otra manera</h5>
+      <img
+        class="bntgoogle"
+        src="btngoogle.png"
+        alt="Iniciar sesión con Google"
+        style="cursor: pointer; width: 40px;"
+        (click)="loginWithGoogle()"
+      />
+    </div>
+
+    <div *ngIf="error" class="mt-3 text-danger text-center">
+      {{ error }}
+    </div>
+
+    <div class="mt-3 text-center">
+      <small>¿No tienes cuenta? <a class="link" href="http://localhost:4200/registro">Regístrate</a></small>
+    </div>
+  </form>
+</div>
+
+<!-- Modal para recuperación de contraseña -->
+<div
+  class="modal fade show"
+  tabindex="-1"
+  role="dialog"
+  [ngClass]="{'d-block': recuperarContrasenaVisible}"
+  [style.backgroundColor]="'rgba(0,0,0,0.5)'"
+  (click)="cerrarModalRecuperacion()"
+>
+  <div
+    class="modal-dialog modal-dialog-centered"
+    role="document"
+    (click)="$event.stopPropagation()"
+  >
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Recuperar contraseña</h5>
+        <button type="button" class="btn-close" aria-label="Close" (click)="cerrarModalRecuperacion()"></button>
+      </div>
+      <div class="modal-body">
+        <form (ngSubmit)="enviarCorreoRecuperacion()">
+          <div class="mb-3">
+            <label for="emailRecuperacion" class="form-label">Correo electrónico</label>
+            <input
+              type="email"
+              id="emailRecuperacion"
+              [(ngModel)]="emailRecuperacion"
+              name="emailRecuperacion"
+              class="form-control"
+              placeholder="Introduce tu correo"
+              required
+              autofocus
+            />
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Enviar enlace</button>
+        </form>
+        <div
+          *ngIf="mensajeRecuperacion"
+          class="mt-3 text-center"
+          [ngClass]="{
+            'text-success': !mensajeRecuperacion.includes('Error'),
+            'text-danger': mensajeRecuperacion.includes('Error')
+          }"
+        >
+          {{ mensajeRecuperacion }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

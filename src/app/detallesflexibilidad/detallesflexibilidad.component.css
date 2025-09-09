@@ -1,0 +1,103 @@
+:host {
+  display: block;
+  padding: 1.5rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  box-sizing: border-box;
+}
+
+/* Contenedor principal centrado */
+.contenido {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0.5rem;
+  
+}
+
+
+/* Título principal */
+h2 {
+  font-family: "Montserrat", sans-serif;
+  font-size: 2rem;
+  color: var(--color-amarillo);
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #ccc;
+  padding-bottom: 0.5rem;
+  text-align: center;
+}
+
+
+
+
+/* Textos y secciones */
+h6 {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  color: var(--color-amarillo);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+p {
+  font-size: 1rem;
+  margin: 0.3rem 0.5rem 0;
+  line-height: 1.5;
+}
+
+strong {
+  color: #000000fd;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  :host {
+    padding: 1rem;
+  }
+
+  .contenido {
+    padding: 1rem;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  .imagenes-flex {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .imagenes-flex > img,
+  .musculo-contenedor {
+    max-width: 90%;
+  }
+
+  h6 {
+    font-size: 0.95rem;
+  }
+
+  p {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  h6 {
+    font-size: 0.9rem;
+  }
+
+  p {
+    font-size: 0.9rem;
+  }
+}
+
+
+p {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+  /* o más compacto: margin: 0.1rem 0; */
+}

@@ -1,0 +1,26 @@
+:root {
+  --color-amarillo: #ffad12;
+  --color-amarilloos: #fda90e;
+  --color-blanco: #ffffff;
+  --color-negro: #000000;
+  --color-azul: #007bff;
+}
+
+body{
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    background-color: #f2f3f6;
+
+}
+
+h3{
+ font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  color: var(--color-amarillo);
+}
+
+h6{
+  font-family: "Montserrat", sans-serif;
+}

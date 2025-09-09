@@ -1,0 +1,126 @@
+
+/* Sticky footer config */
+html, body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+body > app-root {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+}
+
+
+/* Navbar */
+.my-navbar {
+  background-color: #f6f6f6;
+  box-shadow: 0 6px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+  font-weight: bold;
+  font-size: 25px;
+  color: var(--color-negro);
+}
+
+.navbar-brand:hover {
+  color: var(--color-negro);
+  cursor: pointer;
+}
+
+.navbar-toggler-icon {
+  border: none;
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='%23000000' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+.navbar-toggler {
+  outline: none;
+  box-shadow: none;
+  border: none;
+}
+
+.btn1 {
+  color: #000000;
+  border-color: rgb(175, 175, 175);
+}
+
+.btn1:hover {
+  color: #000000;
+  background-color: rgb(212, 212, 212);
+}
+
+.btn2 {
+  color: var(--color-blanco);
+  background-color: var(--color-amarillo);
+}
+
+.btn2:hover {
+  color: #f4f4f4;
+  border-color: var(--color-amarilloos);
+}
+
+/* Cambiar color de los elementos que usan texto azul */
+.text-primary {
+  color: var(--color-amarillo) !important;
+}
+
+/* Cambiar color de los enlaces del navbar */
+.navbar-dark .navbar-nav .nav-link {
+  color: #000000 !important;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover {
+  color: var(--color-amarillo) !important;
+}
+
+/* Cambiar color de los iconos sociales */
+footer .fab {
+  color: #000000;
+}
+
+/* Cambiar el fondo del pie de página */
+footer .bg-primary {
+  background-color: var(--color-amarillo) !important;
+}
+
+footer .text-white {
+  color: #ffffff;
+}
+
+/* Cambiar el color de los enlaces en el pie de página */
+footer .text-dark {
+  color: #000000 !important;
+}
+
+span {
+  color: #000000;
+}
+
+
+
+/* Mostrar dropdown al pasar el mouse (en pantallas grandes) */
+@media (min-width: 992px) {
+  .navbar .dropdown:hover .dropdown-menu {
+    display: block;
+    margin-top: 0; /* elimina el pequeño salto */
+  }
+
+  .dropdown-menu {
+  padding: 5px;
+}
+
+  .dropdown-menu a:hover {
+  background-color: var(--color-amarillo);
+  color: var(--color-blanco);
+  border-radius: 5px;
+}
+
+ 
+}
